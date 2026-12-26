@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -13,26 +14,26 @@ namespace GhostChecker.Services;
 /// </summary>
 public static class AppIcon
 {
-	public static BitmapImage LoadBitmap()
+	public static BitmapSource LoadBitmap()
 	{
-		foreach (string item in CandidatePaths("app.ico"))
+		foreach (string path in CandidatePaths("app.ico"))
 		{
-			BitmapImage bitmapImage = TryLoadFile(item);
-			if (bitmapImage != null)
+			if (File.Exists(path) && TryLoadIcon(new Uri(path)) is { } icon)
 			{
-				return bitmapImage;
+				return icon;
 			}
 		}
+		return TryLoadIcon(new Uri("pack://application:,,,/app.ico"));
+	}
+
+	private static BitmapFrame TryLoadIcon(Uri uri)
+	{
 		try
 		{
-			Uri uriSource = new Uri("pack://application:,,,/app.ico", UriKind.Absolute);
-			BitmapImage bitmapImage2 = new BitmapImage();
-			bitmapImage2.BeginInit();
-			bitmapImage2.UriSource = uriSource;
-			bitmapImage2.CacheOption = BitmapCacheOption.OnLoad;
-			bitmapImage2.EndInit();
-			bitmapImage2.Freeze();
-			return bitmapImage2;
+			// WIC can sort ICO frames smallest first. Keep the decoder for Window.Icon
+			// and supply the full-resolution frame to the header and splash images.
+			var decoder = new IconBitmapDecoder(uri, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+			return decoder.Frames.MaxBy(frame => frame.PixelWidth);
 		}
 		catch
 		{
@@ -109,7 +110,7 @@ public static class AppIcon
 	{
 		if (window != null)
 		{
-			BitmapImage bitmapImage = LoadBitmap();
+			BitmapSource bitmapImage = LoadBitmap();
 			if (bitmapImage != null)
 			{
 				window.Icon = bitmapImage;

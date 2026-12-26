@@ -12,12 +12,13 @@
 - Определение внешнего IP и опциональный Discord Rich Presence.
 - Контроль SHA-256 четырёх файлов данных и 18 EXE из комплекта утилит.
 - Быстрый запуск: без стартового диалога согласия; сетевые проверки не блокируют открытие главного окна.
-- Монохромный AMOLED-интерфейс в стиле Yeezy: чёрный фон, белые акценты, нумерованная навигация, плавные переходы.
+- Монохромный AMOLED-интерфейс в стиле Yeezy: горизонтальная навигация сверху, скруглённые формы, новая иконка-призрак, шрифты Montserrat и IBM Plex, плавные переходы.
+- Однофайловая сборка `ghost.ggCHECKER-1.0.0-standalone.exe`: зашифрованный AES-256-CBC комплект (приложение с .NET 8, `Apps/`, `data/`) в 7zSFX, распаковка в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
 
 ### Состав сборки
 
 - `ghost.ggCHECKER.exe` и зависимости WPF для Windows x64, .NET 8.
 - `data/` с файлами `database.json`, `branding.json`, `banner.png` и `app.ico`.
 - `Apps/` с 75 файлами, включая 23 EXE. [Список утилит](docs/THIRD_PARTY.md).
-- `ghost.ggCHECKER-1.0.0-onefile.exe` — однофайловый вариант (`tools\build-onefile.ps1`): распаковывает комплект в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
+- `ghost.ggCHECKER-1.0.0-standalone.exe` — однофайловый релиз (`tools\build-standalone.ps1`, 7zSFX 23.01 + AES-256-CBC): распаковывает автономный комплект в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
 - Настройки `firstlaunch.cfg`, `lang.cfg`, `sound.cfg` и `discord.cfg`.

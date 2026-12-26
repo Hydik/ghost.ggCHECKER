@@ -34,7 +34,7 @@ public partial class LoadingWindow : Window
 
 	private ProjectInfo _projectInfo;
 
-	private BitmapImage _mainLogo;
+	private BitmapSource _mainLogo;
 
 	public LoadingWindow()
 	{
@@ -230,11 +230,10 @@ public partial class LoadingWindow : Window
 
 	private async Task LoadBrandingAsync()
 	{
-		AppIcon.ApplyToWindow(this);
-		BitmapImage bitmapImage = AppIcon.LoadBitmap();
+		BitmapSource bitmapImage = Icon as BitmapSource ?? AppIcon.LoadBitmap();
 		if (bitmapImage != null)
 		{
-			SplashLogo.Source = Monochrome.Image(bitmapImage);
+			SplashLogo.Source = bitmapImage;
 			SplashLogo.Visibility = Visibility.Visible;
 			SplashSpinner.Visibility = Visibility.Collapsed;
 			_mainLogo = bitmapImage;

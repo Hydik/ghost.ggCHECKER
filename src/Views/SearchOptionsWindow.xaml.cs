@@ -48,16 +48,16 @@ public partial class SearchOptionsWindow : Window
 	{
 		InitializeComponent();
 		base.Title = Strings.Get("SO_WindowTitle");
-		ModeTitle.Text = Strings.Get("SO_Title");
+		ModeTitle.Text = Strings.Get("SO_Title").ToUpperInvariant();
 		FastText.Text = Strings.Get("SO_Fast");
 		SysText.Text = Strings.Get("SO_SystemDrive");
 		ManualText.Text = Strings.Get("SO_ManualDrives");
 		BrowseText.Text = Strings.Get("SO_BrowseFolder");
-		MethodsTitle.Text = Strings.Get("SO_Methods");
+		MethodsTitle.Text = Strings.Get("SO_Methods").ToUpperInvariant();
 		IconMatchCheck.Content = Strings.Get("SO_ByIcon");
 		SignatureMatchCheck.Content = Strings.Get("SO_BySignature");
-		SelFoldersTitle.Text = Strings.Get("SO_SelectedFolders");
-		DrivesTitle.Text = Strings.Get("SO_SelectDrives");
+		SelFoldersTitle.Text = Strings.Get("SO_SelectedFolders").ToUpperInvariant();
+		DrivesTitle.Text = Strings.Get("SO_SelectDrives").ToUpperInvariant();
 		CancelText.Text = Strings.Get("Btn_Cancel");
 	}
 

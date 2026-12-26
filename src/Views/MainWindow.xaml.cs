@@ -166,15 +166,7 @@ public partial class MainWindow : Window
 		_accounts = accounts;
 		_api = api;
 		_cheatDb = cheatDb;
-		BitmapImage bitmapImage = AppIcon.LoadBanner() ?? AppIcon.LoadBitmap();
-		if (bitmapImage != null)
-		{
-			ProjectLogo.Source = Monochrome.Image(bitmapImage);
-		}
-		else if (preloadedLogo != null)
-		{
-			ProjectLogo.Source = Monochrome.Image(preloadedLogo);
-		}
+		ProjectLogo.Source = Icon ?? preloadedLogo;
 		base.Loaded += delegate
 		{
 			Populate();
@@ -285,7 +277,7 @@ public partial class MainWindow : Window
 		if (ProjectLogo.Source == null)
 		{
 			LogoSpinner.Visibility = Visibility.Visible;
-			BitmapImage bitmapImage = AppIcon.LoadBanner() ?? AppIcon.LoadBitmap();
+			BitmapSource bitmapImage = AppIcon.LoadBitmap() ?? AppIcon.LoadBanner();
 			if (bitmapImage != null)
 			{
 				LogoSpinner.Visibility = Visibility.Collapsed;
@@ -309,7 +301,7 @@ public partial class MainWindow : Window
 			{
 				text = "";
 			}
-			LinkDiscord.Text = Strings.Get("Link_Discord");
+			LinkDiscord.Text = Strings.Get("Link_Discord").ToUpperInvariant();
 			LinkDiscordPanel.Tag = text;
 			LinkDiscordPanel.Visibility = Visibility.Visible;
 			SetLink(LinkVK, Strings.Get("Link_VK"), _projectInfo?.LinkToVK);
@@ -515,6 +507,50 @@ public partial class MainWindow : Window
 		}
 	}
 
+	private void NavScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+	{
+		if (NavScroll.ScrollableWidth > 0)
+		{
+			NavScroll.ScrollToHorizontalOffset(NavScroll.HorizontalOffset - e.Delta);
+			e.Handled = true;
+		}
+	}
+
+	private void NavStrip_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		PositionIndicator(false);
+	}
+
+	private void PositionIndicator(bool animate)
+	{
+		var tab = NavStrip.Children.OfType<RadioButton>().FirstOrDefault(button => button.IsChecked == true);
+		if (tab == null || tab.ActualWidth <= 0) return;
+
+		tab.BringIntoView();
+		double x = tab.TranslatePoint(new System.Windows.Point(), NavStrip).X + tab.Padding.Left;
+		double width = Math.Max(0, tab.ActualWidth - tab.Padding.Left - tab.Padding.Right);
+		double oldX = IndicatorOffset.X;
+		double oldWidth = TabIndicator.Width;
+		IndicatorOffset.X = x;
+		TabIndicator.Width = width;
+		if (animate && oldWidth > 0 && SystemParameters.ClientAreaAnimation)
+		{
+			var duration = TimeSpan.FromMilliseconds(230);
+			var ease = (IEasingFunction)FindResource("EaseOutUI");
+			IndicatorOffset.BeginAnimation(TranslateTransform.XProperty,
+				new DoubleAnimation(oldX, x, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
+			TabIndicator.BeginAnimation(WidthProperty,
+				new DoubleAnimation(oldWidth, width, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
+		}
+	}
+
+	private void RoundedPanel_SizeChanged(object sender, SizeChangedEventArgs e)
+	{
+		var panel = (Border)sender;
+		double radius = panel.CornerRadius.TopLeft;
+		panel.Clip = new RectangleGeometry(new Rect(e.NewSize), radius, radius);
+	}
+
 	private void MenuTab_Checked(object sender, RoutedEventArgs e)
 	{
 		if (!(e.OriginalSource is RadioButton radioButton) || Tab_Search == null)
@@ -522,6 +558,7 @@ public partial class MainWindow : Window
 			return;
 		}
 		SoundService.Click();
+		PositionIndicator(true);
 		Grid tab_Search = Tab_Search;
 		Grid tab_Accounts = Tab_Accounts;
 		Grid tab_USB = Tab_USB;
@@ -735,7 +772,8 @@ public partial class MainWindow : Window
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		if (sender is Border border)
 		{
-			double num = ((base.WindowState != WindowState.Maximized) ? 14 : 0);
+			double num = WindowState == WindowState.Maximized ? 0 : 16;
+			border.CornerRadius = new CornerRadius(num);
 			border.Clip = new RectangleGeometry(new Rect(0.0, 0.0, border.ActualWidth, border.ActualHeight), num, num);
 		}
 	}
@@ -912,8 +950,8 @@ public partial class MainWindow : Window
 	private void UpdateLocalization()
 	{
 		foreach (string key in Strings.InterfaceKeys)
-            RootBorder.Resources[key] = Strings.Get(key);
-        LinkDiscord.Text = Strings.Get("Link_Discord");
+			RootBorder.Resources[key] = Strings.Get(key);
+		LinkDiscord.Text = Strings.Get("Link_Discord").ToUpperInvariant();
 		MenuText_Renames.Text = Strings.Get("Menu_Renames");
 		MenuText_Search.Text = Strings.Get("Menu_Search");
 		MenuText_USB.Text = Strings.Get("Menu_USB");
@@ -926,16 +964,17 @@ public partial class MainWindow : Window
 		MenuText_Sites.Text = Strings.Get("Menu_Sites");
 		SitesTitle.Text = Strings.Get("Tab_Sites");
 		SitesHint.Text = Strings.Get("Sites_Hint");
-		SitesBreadcrumb.Text = Strings.Get("Sites_Breadcrumb");
+		SitesBreadcrumb.Text = Strings.Get("Sites_Breadcrumb").ToUpperInvariant();
 		BtnText_OpenAllSites.Text = Strings.Get("Sites_OpenAll");
-		CatText_CheatSites.Text = Strings.Get("Sites_CheatCat");
-		CatText_AccountSites.Text = Strings.Get("Sites_AccountCat");
+		CatText_CheatSites.Text = Strings.Get("Sites_CheatCat").ToUpperInvariant();
+		CatText_AccountSites.Text = Strings.Get("Sites_AccountCat").ToUpperInvariant();
 		AdminReloadText.Text = Strings.Get("Traces_RunAsAdmin");
 		if (!_tracesRunning)
 		{
 			BtnText_Traces.Text = Strings.Get("Traces_Check");
 		}
 		MenuText_Processes.Text = Strings.Get("Menu_Processes");
+		Dispatcher.InvokeAsync(() => PositionIndicator(false), DispatcherPriority.Loaded);
 		if (!_procRunning)
 		{
 			BtnText_Proc.Text = Strings.Get("Proc_Scan");
@@ -944,101 +983,13 @@ public partial class MainWindow : Window
 		PCol_Path.Header = Strings.Get("Col_Path");
 		PCol_Note.Header = Strings.Get("Proc_ColNote");
 		PCol_Risk.Header = Strings.Get("Col_Risk");
-		TextBlock tabTitle = TabTitle;
-		string currentTab = _currentTab;
-		if (currentTab == null)
+		// Re-translate the current header without changing selection or firing Checked.
+		TabTitle.Text = Strings.Get(_currentTab switch
 		{
-			goto IL_034a;
-		}
-		int length = currentTab.Length;
-		string text;
-		if (length <= 6)
-		{
-			if (length != 3)
-			{
-				if (length != 6)
-				{
-					if (length != 5 || !(currentTab == "Sites"))
-					{
-						goto IL_034a;
-					}
-					text = Strings.Get("Tab_Sites");
-				}
-				else
-				{
-					char c = currentTab[1];
-					if (c != 'e')
-					{
-						if (c != 'y' || !(currentTab == "System"))
-						{
-							goto IL_034a;
-						}
-						text = Strings.Get("Tab_Other");
-					}
-					else
-					{
-						if (!(currentTab == "Search"))
-						{
-							goto IL_034a;
-						}
-						text = Strings.Get("Tab_Search");
-					}
-				}
-			}
-			else
-			{
-				if (!(currentTab == "USB"))
-				{
-					goto IL_034a;
-				}
-				text = Strings.Get("Tab_USB");
-			}
-		}
-		else if (length != 8)
-		{
-			if (length != 12 || !(currentTab == "LastActivity"))
-			{
-				goto IL_034a;
-			}
-			text = Strings.Get("Tab_LastActivity");
-		}
-		else
-		{
-			char c2 = currentTab[0];
-			if (c2 != 'A')
-			{
-				if (c2 != 'R')
-				{
-					if (c2 != 'S' || !(currentTab == "Software"))
-					{
-						goto IL_034a;
-					}
-					text = Strings.Get("Tab_Software");
-				}
-				else
-				{
-					if (!(currentTab == "Registry"))
-					{
-						goto IL_034a;
-					}
-					text = Strings.Get("Tab_Registry");
-				}
-			}
-			else
-			{
-				if (!(currentTab == "Accounts"))
-				{
-					goto IL_034a;
-				}
-				text = Strings.Get("Tab_Steam");
-			}
-		}
-		goto IL_0356;
-		IL_034a:
-		text = TabTitle.Text;
-		goto IL_0356;
-		IL_0356:
-		tabTitle.Text = Tab_Renames.Visibility == Visibility.Visible ? Strings.Get("Tab_Renames") : text;
+			"Accounts" => "Tab_Steam",
+			"System" => "Tab_Other",
+			_ => "Tab_" + _currentTab
+		});
 		BtnText_Folders.Text = Strings.Get("Btn_Folders");
 		BtnText_Search.Text = Strings.Get("Btn_Search");
 		BtnText_Stop.Text = Strings.Get("Btn_Stop");
@@ -1052,15 +1003,17 @@ public partial class MainWindow : Window
 		SCol_Acc.Header = Strings.Get("Col_Access");
 		SCol_Path.Header = Strings.Get("Col_Path");
 		SCol_Verdict.Header = Strings.Get("Col_Risk");
-		SteamText_CurrentAccount.Text = Strings.Get("Steam_CurrentAccount");
-		SteamText_OtherAccounts.Text = Strings.Get("Steam_OtherAccounts");
+		CurrentAccountLabel.Text = Strings.Current == "RU" ? "ТЕКУЩИЙ АККАУНТ" : "CURRENT ACCOUNT";
+		RenamesNoise.Content = Strings.Current == "RU" ? "Показать системный мусор" : "Show system noise";
+		SteamText_CurrentAccount.Text = Strings.Get("Steam_CurrentAccount").ToUpperInvariant();
+		SteamText_OtherAccounts.Text = Strings.Get("Steam_OtherAccounts").ToUpperInvariant();
 		BtnText_ExportAccounts.Text = Strings.Get("Btn_ExportAccounts");
-		CatText_FileAnalysis.Text = Strings.Get("Cat_FileAnalysis");
-		CatText_BrowserAnalysis.Text = Strings.Get("Cat_BrowserAnalysis");
-		CatText_GameAnalysis.Text = Strings.Get("Cat_GameAnalysis");
+		CatText_FileAnalysis.Text = Strings.Get("Cat_FileAnalysis").ToUpperInvariant();
+		CatText_BrowserAnalysis.Text = Strings.Get("Cat_BrowserAnalysis").ToUpperInvariant();
+		CatText_GameAnalysis.Text = Strings.Get("Cat_GameAnalysis").ToUpperInvariant();
 		if (CatText_Experimental != null)
 		{
-			CatText_Experimental.Text = Strings.Get("Cat_Experimental");
+			CatText_Experimental.Text = Strings.Get("Cat_Experimental").ToUpperInvariant();
 		}
 		if (BtnText_Cs2Memory != null)
 		{
@@ -1070,15 +1023,15 @@ public partial class MainWindow : Window
 		{
 			BtnSub_Cs2Memory.Text = Strings.Get("MemScan_BtnSub");
 		}
-		CatText_RegistryAnalysis.Text = Strings.Get("Cat_RegistryAnalysis");
-		CatText_SystemApps.Text = Strings.Get("Cat_SystemApps");
+		CatText_RegistryAnalysis.Text = Strings.Get("Cat_RegistryAnalysis").ToUpperInvariant();
+		CatText_SystemApps.Text = Strings.Get("Cat_SystemApps").ToUpperInvariant();
 		BtnText_DataUsage.Text = Strings.Get("Btn_DataUsage");
 		BtnText_Nvidia.Text = Strings.Get("Btn_Nvidia");
 		BtnText_Services.Text = Strings.Get("Btn_Services");
-		CatText_KeyEmulation.Text = Strings.Get("Cat_KeyEmulation");
+		CatText_KeyEmulation.Text = Strings.Get("Cat_KeyEmulation").ToUpperInvariant();
 		BtnText_AutoCheck.Text = Strings.Get("Btn_AutoCheck");
 		BtnText_Keyboard.Text = Strings.Get("Btn_Keyboard");
-		CatText_Macros.Text = Strings.Get("Cat_Macros");
+		CatText_Macros.Text = Strings.Get("Cat_Macros").ToUpperInvariant();
 		CatText_MacrosSubtitle.Text = Strings.Get("Cat_MacrosHint");
 		BtnText_MouseApp.Text = Strings.Get("Btn_MouseApp");
 		BtnText_MacroCheck.Text = Strings.Get("Btn_MacroCheck");
@@ -1114,7 +1067,7 @@ public partial class MainWindow : Window
 		BtnText_StartAnalysis.Text = ((BackRegistryBtn.Visibility == Visibility.Visible) ? Strings.Get("Traces_Recheck") : Strings.Get("Btn_StartAnalysis"));
 		RCol_App.Header = Strings.Get("Col_Application");
 		RCol_Path.Header = Strings.Get("Col_Path");
-		NotifText_Title.Text = Strings.Get("Notif_Title");
+		NotifText_Title.Text = Strings.Get("Notif_Title").ToUpperInvariant();
 		BtnSound.ToolTip = Strings.Get("Tip_Sound");
 		BtnNotif.ToolTip = Strings.Get("Tip_Notifications");
 		BtnSettings.ToolTip = Strings.Get("Tip_Settings");

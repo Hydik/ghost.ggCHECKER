@@ -23,13 +23,13 @@ Use Windows 10 or 11 x64 with administrator privileges. Framework-dependent buil
 
 ## Release variants
 
-| File | Description |
-|---|---|
-| `ghost.ggCHECKER-1.0.0-win-x64-portable.zip` | Application folder with `Apps/` and `data/`. Requires .NET 8 Desktop Runtime x64. |
-| `ghost.ggCHECKER-1.0.0-win-x64-selfcontained.zip` | Self-contained bundle: one EXE with .NET 8 inside plus `Apps/` and `data/`. |
-| `ghost.ggCHECKER-1.0.0-onefile.exe` | Single file without folders: on first launch it unpacks the bundle to `%LOCALAPPDATA%\ghost.ggCHECKER` and starts the app. Requires .NET 8 Desktop Runtime x64. |
+The main release file is **`ghost.ggCHECKER-1.0.0-standalone.exe`** (~79 MB): one file, no folders, no installed .NET required.
 
-The `onefile` build is produced by `tools\build-onefile.ps1` after `build.ps1`. Single-file packers may trigger antivirus heuristics; use the `portable` folder for clean scans.
+- inside is an AES-256-CBC encrypted bundle: the app with embedded .NET 8, `Apps/` and `data/`;
+- on first launch it unpacks to `%LOCALAPPDATA%\ghost.ggCHECKER\E7A4B2C9D3F61058` and starts `ghost.ggCHECKER.exe`; later launches reuse the unpacked copy;
+- build: `tools\build-standalone.ps1` (after `build.ps1`), needs the built-in `tar.exe`, no Python required.
+
+`build.ps1` also produces developer builds in `outputs/`: `portable` (folder, requires .NET 8 Desktop Runtime x64) and `selfcontained` (folder with a self-contained EXE and .NET inside).
 
 ## Build
 

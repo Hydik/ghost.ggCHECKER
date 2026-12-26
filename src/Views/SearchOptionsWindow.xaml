@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="GhostChecker.Views.SearchOptionsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:GhostChecker.Views;assembly=ghost.ggCHECKER" Title="Режим поиска" Width="540" SizeToContent="Height" WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" Background="#00FFFFFF" AllowsTransparency="True" MouseLeftButtonDown="Window_Drag">
+<Window FontFamily="{StaticResource Font_Sans}" x:Class="GhostChecker.Views.SearchOptionsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:GhostChecker.Views;assembly=ghost.ggCHECKER" Title="Режим поиска" Width="540" SizeToContent="Height" WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" Background="#00FFFFFF" AllowsTransparency="True" MouseLeftButtonDown="Window_Drag">
   <Window.Triggers>
     <EventTrigger RoutedEvent="Loaded"><BeginStoryboard><Storyboard>
       <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22" FillBehavior="Stop" EasingFunction="{StaticResource EaseOutUI}"/>
@@ -14,7 +14,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="{x:Type Button}">
-              <Border Name="bd" CornerRadius="4" Padding="14,12" BorderThickness="1" Background="{StaticResource Brush_Panel2}" BorderBrush="{StaticResource Brush_Line}">
+              <Border Name="bd" CornerRadius="12" Padding="14,12" BorderThickness="1" Background="{StaticResource Brush_Panel2}" BorderBrush="{StaticResource Brush_Line}">
                 <Grid>
                   <ContentPresenter VerticalAlignment="Center" />
                   <Ellipse Name="dot" Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed" Fill="{StaticResource Brush_Brand}" />
@@ -36,7 +36,7 @@
       </Style>
     </ResourceDictionary>
   </FrameworkElement.Resources>
-  <Border CornerRadius="6" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}" ClipToBounds="True">
+  <Border CornerRadius="16" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}" ClipToBounds="True">
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
@@ -49,7 +49,7 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <TextBlock Name="ModeTitle" Grid.Column="0" Text="Режим поиска" FontFamily="{StaticResource Font_Sans}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" />
+          <TextBlock TextWrapping="Wrap" Name="ModeTitle" Grid.Column="0" Text="Режим поиска" FontFamily="{StaticResource Font_Montserrat}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" />
           <Button Grid.Column="1" Style="{StaticResource WindowCloseButton}" Width="30" Height="30" Click="Cancel_Click">
             <Viewbox Width="15" Height="15">
               <Canvas Width="24" Height="24">
@@ -112,7 +112,7 @@
             </StackPanel>
           </StackPanel>
         </Button>
-        <Border CornerRadius="4" Padding="14,14,14,16" Margin="0,8,0,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+        <Border CornerRadius="12" Padding="14,14,14,16" Margin="0,8,0,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
           <StackPanel>
             <TextBlock Name="MethodsTitle" Text="МЕТОДЫ ПРОВЕРКИ" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Faint}" Margin="0,0,0,11" />
             <CheckBox Name="IconMatchCheck" Style="{StaticResource DarkCheckBox}" Content="По иконке (медленнее)" Margin="0,0,0,9" />
@@ -120,7 +120,7 @@
           </StackPanel>
         </Border>
         <TextBlock Name="SelFoldersTitle" Text="ВЫБРАННЫЕ ПАПКИ" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Faint}" Margin="2,16,0,8" />
-        <Border CornerRadius="4" MinHeight="60" Padding="12,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+        <Border CornerRadius="12" MinHeight="60" Padding="12,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
           <Grid>
             <TextBlock Name="FoldersPlaceholder" Text="Папки не выбраны" FontFamily="{StaticResource Font_Mono}" FontSize="11.5" Foreground="{StaticResource Brush_Faint}" />
             <ItemsControl Name="SelectedFoldersList" />

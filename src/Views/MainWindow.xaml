@@ -1,31 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="GhostChecker.Views.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:GhostChecker.Views;assembly=ghost.ggCHECKER" Title="ghost.gg Checker" Height="760" Width="1289" MinHeight="600" MinWidth="1040" WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#00FFFFFF" AllowsTransparency="True" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+<Window FontFamily="{StaticResource Font_Sans}" x:Class="GhostChecker.Views.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:GhostChecker.Views;assembly=ghost.ggCHECKER" Title="ghost.gg Checker" Height="760" Width="1289" MinHeight="600" MinWidth="1040" WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#00FFFFFF" AllowsTransparency="True" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+  <Window.Resources>
+    <Style x:Key="FooterLabel" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Font_Mono}"/>
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="Foreground" Value="{StaticResource Brush_Dim}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="FooterDivider" TargetType="Border">
+      <Setter Property="Width" Value="1"/>
+      <Setter Property="Height" Value="12"/>
+      <Setter Property="Margin" Value="16,0"/>
+      <Setter Property="Background" Value="{StaticResource Brush_Line2}"/>
+    </Style>
+  </Window.Resources>
   <Window.Triggers>
     <EventTrigger RoutedEvent="Loaded"><BeginStoryboard><Storyboard>
       <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22" FillBehavior="Stop" EasingFunction="{StaticResource EaseOutUI}"/>
     </Storyboard></BeginStoryboard></EventTrigger>
   </Window.Triggers>
-  <Border Name="RootBorder" BorderThickness="1" CornerRadius="6" BorderBrush="{StaticResource Brush_Line2}" Background="{StaticResource Brush_WindowBg}" SizeChanged="RootBorder_SizeChanged">
+  <Border Name="RootBorder" BorderThickness="1" CornerRadius="16" BorderBrush="{StaticResource Brush_Line2}" Background="{StaticResource Brush_WindowBg}" SizeChanged="RootBorder_SizeChanged">
     <Grid>
       <FrameworkElement.LayoutTransform>
         <ScaleTransform x:Name="ZoomScale" ScaleX="1" ScaleY="1" />
       </FrameworkElement.LayoutTransform>
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="248" />
-        <ColumnDefinition Width="*" />
-      </Grid.ColumnDefinitions>
-      <Border Grid.Column="0" Background="{StaticResource Brush_RailWash}" BorderThickness="0,0,1,0" BorderBrush="{StaticResource Brush_Line}">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <Border Grid.Row="0" Padding="16,9" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Brush_Line}">
-            <StackPanel Orientation="Horizontal">
-              <Grid Width="36" Margin="0,0,12,0">
-                <Image Name="ProjectLogo" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" MaxHeight="38" MaxWidth="36" HorizontalAlignment="Left" VerticalAlignment="Center" />
+        <Grid.RowDefinitions>
+          <RowDefinition Height="72"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="36"/>
+        </Grid.RowDefinitions>
+        <Border Padding="22,0,10,0" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Brush_Line}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Grid Width="44" Margin="0,0,12,0">
+                <Image Name="ProjectLogo" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Height="44" Width="44" HorizontalAlignment="Left" VerticalAlignment="Center" />
                 <Grid Name="LogoSpinner" Width="28" Height="28" HorizontalAlignment="Left" Visibility="Collapsed">
                   <Ellipse Width="28" Height="28" Stroke="{StaticResource Brush_Line2}" StrokeThickness="2.5" />
                   <Ellipse Width="28" Height="28" Stroke="{StaticResource Brush_Brand}" StrokeThickness="2.5" StrokeDashArray="8 80" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
@@ -44,141 +58,29 @@
                   </Ellipse>
                 </Grid>
               </Grid>
-              <StackPanel><TextBlock Text="ghost.gg" FontFamily="{StaticResource Font_Sans}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Brush_Text}" Margin="0" Cursor="Hand" ToolTip="ghost.gg   " MouseLeftButtonDown="BrandTitle_Click" />
-              <TextBlock Text="CHEAT CHECKER" FontFamily="{StaticResource Font_Mono}" FontSize="9.5" Foreground="{StaticResource Brush_Brand}" Margin="0,2,0,0" /></StackPanel>
-            </StackPanel>
-          </Border>
-          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="10,4">
-            <StackPanel>
-              <Grid Margin="8,0,8,8">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="01 — 06" FontFamily="{StaticResource Font_Mono}" FontSize="9" FontWeight="SemiBold" Foreground="{StaticResource Brush_Brand}" VerticalAlignment="Center" />
-                <Border Grid.Column="1" Height="1" Margin="10,0,0,0" VerticalAlignment="Center" Background="{StaticResource Brush_Line}" />
-              </Grid>
-              <RadioButton Style="{StaticResource MenuButton}" IsChecked="True" Tag="Search" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="01" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Search" Text="ФАЙЛЫ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="USB" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="02" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_USB" Text="USB" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="LastActivity" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="03" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_LastActivity" Text="АКТИВНОСТЬ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Software" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="04" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Software" Text="ПРОГРАММЫ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Registry" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="05" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Registry" Text="РЕЕСТР" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Accounts" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="06" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Steam" Text="STEAM" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <Grid Margin="8,10,8,6">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="EXTRA  /  07 — 10" FontFamily="{StaticResource Font_Mono}" FontSize="9" FontWeight="SemiBold" Foreground="{StaticResource Brush_Brand}" VerticalAlignment="Center" />
-                <Border Grid.Column="1" Height="1" Margin="10,0,0,0" VerticalAlignment="Center" Background="{StaticResource Brush_Line}" />
-              </Grid>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Traces" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="07" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Traces" Text="СЛЕДЫ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Processes" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="08" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Processes" Text="ПРОЦЕССЫ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="System" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="09" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Other" Text="ДРУГОЕ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Renames" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="10" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Renames" Text="ПЕРЕИМЕНОВАНИЯ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-              <Border Height="1" Background="#2A2A2A" Margin="8,6"/>
-              <RadioButton Style="{StaticResource MenuButton}" Tag="Sites" Checked="MenuTab_Checked">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="↗" Width="36" FontFamily="{StaticResource Font_Mono}" FontSize="12" VerticalAlignment="Center" Foreground="#9A9A9A"/>
-                  <TextBlock Name="MenuText_Sites" Text="САЙТЫ" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                </StackPanel>
-              </RadioButton>
-            </StackPanel>
-          </ScrollViewer>
-          <Border Name="BannerPanel" Grid.Row="2" Visibility="Collapsed" Margin="12,4,12,8" CornerRadius="4" ClipToBounds="True" Cursor="Hand" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" MouseLeftButtonDown="Banner_Click">
-            <Grid>
-              <Image Name="BannerImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
-              <StackPanel VerticalAlignment="Bottom" Margin="10,8">
-                <TextBlock Name="BannerTextTop" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFFFF" TextWrapping="Wrap" />
-                <TextBlock Name="BannerTextLink" FontSize="10" Foreground="{StaticResource Brush_Brand}" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="ghost.gg" FontFamily="{StaticResource Font_Montserrat}" FontSize="24" FontWeight="SemiBold"
+                           Foreground="{StaticResource Brush_Text}" Cursor="Hand" ToolTip="ghost.gg" MouseLeftButtonDown="BrandTitle_Click"/>
+                <TextBlock Text="C H E A T  C H E C K E R" FontFamily="{StaticResource Font_Mono}" FontSize="8"
+                           Foreground="{StaticResource Brush_Dim}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
               </StackPanel>
-            </Grid>
-          </Border>
-          <Border Grid.Row="3" Padding="14,6" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Brush_Line}" Background="#66000000">
-            <StackPanel>
-              <Grid Margin="0,3">
-                <TextBlock Text="SESSION" FontFamily="{StaticResource Font_Mono}" FontSize="9.5" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Left" VerticalAlignment="Center" />
-                <TextBlock Name="SessionClock" Text="00:00:00" FontFamily="{StaticResource Font_Mono}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Brush_Brand}" HorizontalAlignment="Right" />
-              </Grid>
-              <Grid Margin="0,3">
-                <TextBlock Text="MODE" FontFamily="{StaticResource Font_Mono}" FontSize="9.5" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Left" VerticalAlignment="Center" />
-                <TextBlock Text="FULL SCAN" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Dim}" HorizontalAlignment="Right" />
-              </Grid>
-              <StackPanel Name="LinkDiscordPanel" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Left" Margin="0,10,0,0" MouseLeftButtonDown="LinkDiscord_Click">
-                <Viewbox Width="14" Height="11" Margin="0,0,7,0" VerticalAlignment="Center">
-                  <Canvas Width="127.14" Height="96.36">
-                    <Path Fill="{StaticResource Brush_Brand}" Data="M107.7,8.07 A105.15,105.15 0 0 0 81.47,0A72.06,72.06 0 0 0 78.11,6.83A97.68,97.68 0 0 0 49,6.83A72.37,72.37 0 0 0 45.64,0A105.89,105.89 0 0 0 19.39,8.09C2.79,32.65 -1.71,56.6 0.54,80.21 L0.54,80.21 A105.73,105.73 0 0 0 32.71,96.36A77.62,77.62 0 0 0 39.6,85.25A68.42,68.42 0 0 1 28.75,80.07C29.66,79.41 30.55,78.72999999999999 31.41,78.07 A75.57,75.57 0 0 0 95.72999999999999,78.07C96.6,78.77999999999999 97.49,79.46 98.38999999999999,80.07 A68.68,68.68 0 0 1 87.51999999999998,85.25999999999999A77,77 0 0 0 94.40999999999998,96.35999999999999A105.25,105.25 0 0 0 126.6,80.22L126.6,80.22 C129.24,52.84 122.09,29.11 107.7,8.07 M42.45,65.69 C36.18,65.69 31,60 31,53 C31,46 36,40.26 42.43,40.26 C48.86,40.26 54,46 53.89,53 C53.78,60 48.84,65.69 42.45,65.69 M84.69,65.69 C78.41,65.69 73.25,60 73.25,53 C73.25,46 78.25,40.26 84.69,40.26 C91.13,40.26 96.23,46 96.12,53 C96.01,60 91.08,65.69 84.69,65.69" />
-                  </Canvas>
-                </Viewbox>
-                <TextBlock Name="LinkDiscord" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Brand}" VerticalAlignment="Center" Text="Дискорд проекта" />
-              </StackPanel>
+              <Border Width="1" Height="28" Background="{StaticResource Brush_Line2}" Margin="24,0"/>
             </StackPanel>
-          </Border>
-        </Grid>
-      </Border>
-      <Grid Column="1">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="56" />
-          <RowDefinition Height="*" />
-          <RowDefinition Height="32" />
-        </Grid.RowDefinitions>
-        <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Brush_Line}" Background="{StaticResource Brush_HeaderBar}">
-          <Grid Margin="22,0,8,0">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
-              <Border Width="3" Height="16" CornerRadius="1" Background="{StaticResource Brush_Brand}" Margin="0,0,12,0" VerticalAlignment="Center" />
-              <TextBlock Name="TabTitle" Text="01   ФАЙЛЫ" FontFamily="{StaticResource Font_Sans}" FontSize="21" FontWeight="Bold" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <DockPanel Grid.Column="1">
+              <Border Name="BannerPanel" SizeChanged="RoundedPanel_SizeChanged" DockPanel.Dock="Right" Width="192" Height="44" HorizontalAlignment="Right" Visibility="Collapsed" Margin="12,0" CornerRadius="12" ClipToBounds="True" Cursor="Hand" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" MouseLeftButtonDown="Banner_Click">
+                <Grid>
+                  <Image Name="BannerImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                  <StackPanel VerticalAlignment="Bottom" Margin="10,8">
+                    <TextBlock Name="BannerTextTop" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFFFF" TextWrapping="Wrap" />
+                    <TextBlock Name="BannerTextLink" FontSize="10" Foreground="{StaticResource Brush_Brand}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <TextBlock Name="TabTitle" Text="01   ФАЙЛЫ" FontFamily="{StaticResource Font_Montserrat}"
+                         FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}"
+                         TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
               <Button Style="{StaticResource WindowIconButton}" ToolTip="Уменьшить (Ctrl -)" Click="ZoomOut_Click">
                 <Viewbox Width="16" Height="16">
                   <Canvas Width="24" Height="24">
@@ -243,7 +145,7 @@
               <Button Name="MaxRestoreBtn" Style="{StaticResource WindowIconButton}" ToolTip="Развернуть" Click="MaxRestore_Click">
                 <Viewbox Width="12" Height="12">
                   <Canvas Width="24" Height="24">
-                    <Path Name="MaxRestorePath" Data="M5,5 L19,5 L19,19 L5,19" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <Path Name="MaxRestorePath" Data="M5,5 L19,5 L19,19 L5,19 Z" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                   </Canvas>
                 </Viewbox>
               </Button>
@@ -257,7 +159,109 @@
             </StackPanel>
           </Grid>
         </Border>
-        <Grid Row="1" Margin="26,20,26,18">
+        <Border Grid.Row="1" Background="{StaticResource Brush_RailWash}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="0,0,0,1">
+          <ScrollViewer Name="NavScroll" SizeChanged="NavStrip_SizeChanged" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                        PreviewMouseWheel="NavScroll_PreviewMouseWheel" PanningMode="HorizontalOnly" Margin="18,0">
+            <Grid Name="NavStrip" MinWidth="{Binding ViewportWidth, ElementName=NavScroll}"
+                  SizeChanged="NavStrip_SizeChanged" KeyboardNavigation.DirectionalNavigation="Cycle">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <RadioButton Grid.Column="0" Style="{StaticResource MenuButton}" Tag="Search" Checked="MenuTab_Checked" IsChecked="True">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="01" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Search" Text="ФАЙЛЫ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="2" Style="{StaticResource MenuButton}" Tag="USB" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="02" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_USB" Text="USB" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="4" Style="{StaticResource MenuButton}" Tag="LastActivity" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="03" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_LastActivity" Text="АКТИВНОСТЬ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="6" Style="{StaticResource MenuButton}" Tag="Software" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="04" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Software" Text="ПРОГРАММЫ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="8" Style="{StaticResource MenuButton}" Tag="Registry" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="05" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Registry" Text="РЕЕСТР" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="10" Style="{StaticResource MenuButton}" Tag="Accounts" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="06" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Steam" Text="STEAM" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="12" Style="{StaticResource MenuButton}" Tag="Traces" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="07" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Traces" Text="СЛЕДЫ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="14" Style="{StaticResource MenuButton}" Tag="Processes" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="08" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Processes" Text="ПРОЦЕССЫ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="16" Style="{StaticResource MenuButton}" Tag="System" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="09" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Other" Text="ДРУГОЕ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="18" Style="{StaticResource MenuButton}" Tag="Renames" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="10" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Renames" Text="ПЕРЕИМЕНОВАНИЯ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Grid.Column="20" Style="{StaticResource MenuButton}" Tag="Sites" Checked="MenuTab_Checked">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="↗" Style="{StaticResource TabNumber}"/>
+                  <TextBlock Name="MenuText_Sites" Text="САЙТЫ" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <Canvas Grid.ColumnSpan="21" Height="2" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                <Border Name="TabIndicator" Width="0" Height="2" CornerRadius="1" Background="White">
+                  <Border.RenderTransform><TranslateTransform x:Name="IndicatorOffset"/></Border.RenderTransform>
+                </Border>
+              </Canvas>
+            </Grid>
+          </ScrollViewer>
+        </Border>
+        <Grid Row="2" Margin="24,18,24,16">
           <Grid Style="{StaticResource SectionMotion}" Name="Tab_Search" Visibility="Visible">
             <Grid.RowDefinitions>
               <RowDefinition Height="Auto" />
@@ -286,7 +290,7 @@
                   <StackPanel Orientation="Horizontal">
                     <Viewbox Width="15" Height="15" Margin="0,0,8,0">
                       <Canvas Width="24" Height="24">
-                        <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17" StrokeThickness="1.6" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17 Z" StrokeThickness="1.6" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                       </Canvas>
                     </Viewbox>
                     <TextBlock Name="BtnText_SelectFolders" Text="ПАПКИ" VerticalAlignment="Center" />
@@ -297,15 +301,15 @@
                 </Button>
               </StackPanel>
             </Grid>
-            <Border Name="VerdictBorder" Grid.Row="1" Margin="0,0,0,18" CornerRadius="5" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
+            <Border Name="VerdictBorder" Grid.Row="1" Margin="0,0,0,14" CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
               <Grid>
-                <Grid Margin="20,16">
+                <Grid Margin="20,12">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <Border Name="VerdictLamp" Grid.Column="0" Width="42" Height="42" CornerRadius="5" Margin="0,0,20,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border Name="VerdictLamp" Grid.Column="0" Width="42" Height="42" CornerRadius="12" Margin="0,0,20,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <Viewbox Width="19" Height="19">
                       <Canvas Width="24" Height="24">
                         <Path Name="VerdictLampPath" Data="M21,12 A9,9 0 1 1 3,12A9,9 0 1 1 21,12M12,8 L12,13 M12,16 L12.01,16" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
@@ -313,20 +317,20 @@
                     </Viewbox>
                   </Border>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Name="VerdictTitle" Text="{DynamicResource UI_VerdictIdle}" FontFamily="{StaticResource Font_Sans}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
+                    <TextBlock Name="VerdictTitle" Text="{DynamicResource UI_VerdictIdle}" FontFamily="{StaticResource Font_Montserrat}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
                     <TextBlock Name="VerdictSub" Text="{DynamicResource UI_VerdictScope}" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Faint}" Margin="0,7,0,0" TextTrimming="CharacterEllipsis" />
                   </StackPanel>
                   <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                    <TextBlock Name="VerdictNum" Text="—" FontFamily="{StaticResource Font_Sans}" FontSize="34" FontWeight="Bold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
+                    <TextBlock Name="VerdictNum" Text="—" FontFamily="{StaticResource Font_Mono}" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
                     <TextBlock Name="VerdictCap" Text="{DynamicResource UI_VerdictMatches}" FontFamily="{StaticResource Font_Mono}" FontSize="9.5" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Right" Margin="0,6,0,0" />
                   </StackPanel>
                 </Grid>
-                <ProgressBar Name="VerdictBar" VerticalAlignment="Bottom" Height="2" Visibility="Collapsed" IsIndeterminate="False" Foreground="#DEDEDE" Background="#00FFFFFF" BorderThickness="0" />
+                <ProgressBar Name="VerdictBar" Margin="14,0" VerticalAlignment="Bottom" Height="3" Visibility="Collapsed" IsIndeterminate="False" Foreground="#DEDEDE" Background="#00FFFFFF" BorderThickness="0" />
               </Grid>
             </Border>
             <Grid Row="2" Margin="0,0,0,16">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                <Border Width="300" CornerRadius="4" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                <Border Width="300" CornerRadius="10" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                   <Grid>
                     <Viewbox Width="14" Height="14" HorizontalAlignment="Left" Margin="12,0,0,0">
                       <Canvas Width="24" Height="24">
@@ -343,7 +347,7 @@
               </StackPanel>
             </Grid>
             <Grid Row="3">
-              <Border CornerRadius="5" ClipToBounds="True" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" Background="{StaticResource Brush_Panel}">
+              <Border CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" Background="{StaticResource Brush_Panel}">
                 <UIElement.Effect>
                   <BlurEffect x:Name="SearchBlur" Radius="0" />
                 </UIElement.Effect>
@@ -388,7 +392,7 @@
                     <DataGridTemplateColumn x:Name="SCol_Verdict" Header="РИСК" Width="140" CanUserSort="False">
                       <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                          <Border CornerRadius="5" Padding="9,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding SeverityFill}">
+                          <Border CornerRadius="8" Padding="9,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding SeverityFill}">
                             <TextBlock FontFamily="{StaticResource Font_Mono}" FontSize="10" FontWeight="Medium" Text="{Binding SeverityLabel}" Foreground="{Binding SeverityBrush}" />
                           </Border>
                         </DataTemplate>
@@ -397,18 +401,19 @@
                   </DataGrid.Columns>
                 </DataGrid>
               </Border>
-              <Grid Name="SearchOverlay" Background="{StaticResource Brush_Panel}">
-                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
-                  <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+              <Grid Name="SearchOverlay">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="1"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="540">
+                  <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <Viewbox Width="24" Height="24">
                       <Canvas Width="24" Height="24">
-                        <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17M9,13 L15,13" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
+                        <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17 Z M9,13 L15,13" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
                       </Canvas>
                     </Viewbox>
                   </Border>
-                  <TextBlock Text="{DynamicResource UI_SearchEmpty}" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                  <TextBlock Text="{DynamicResource UI_SearchEmpty}" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                   <TextBlock Text="{DynamicResource UI_SearchScope}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
-                  <Border HorizontalAlignment="Center" Margin="0,16,0,0" CornerRadius="4" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border HorizontalAlignment="Center" Margin="0,12,0,0" CornerRadius="10" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <TextBlock Text="{DynamicResource UI_SearchTime}" FontFamily="{StaticResource Font_Mono}" FontSize="10.5" Foreground="{StaticResource Brush_Faint}" />
                   </Border>
                 </StackPanel>
@@ -416,7 +421,7 @@
             </Grid>
             <Border Name="SearchToolbar" Grid.Row="0" Visibility="Collapsed" Height="0">
               <StackPanel>
-                <Button Name="StartSearchBtn2" Click="StartSearch_Click">
+                <Button Name="StartSearchBtn2" Style="{StaticResource PrimaryBtn}" Click="StartSearch_Click">
                   <TextBlock Name="BtnText_Search" Text="Поиск" />
                 </Button>
                 <TextBlock Name="BtnText_Folders" Text="Папки" />
@@ -439,7 +444,7 @@
                   <Ellipse Width="6" Height="6" Fill="{StaticResource Brush_Brand}" VerticalAlignment="Center" Margin="0,0,9,0" />
                   <TextBlock Text="{DynamicResource UI_SteamStep}" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Faint}" VerticalAlignment="Center" />
                 </StackPanel>
-                <TextBlock Name="SteamText_CurrentAccount" Text="Steam-аккаунты" FontFamily="{StaticResource Font_Sans}" FontSize="23" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
+                <TextBlock Name="SteamText_CurrentAccount" Text="Steam-аккаунты" FontFamily="{StaticResource Font_Montserrat}" FontSize="23" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
                 <TextBlock Text="{DynamicResource UI_SteamIntro}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left" Margin="0,8,0,0" />
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
@@ -467,14 +472,14 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                   </Grid.ColumnDefinitions>
-                  <TextBlock Grid.Column="0" Text="Текущий аккаунт" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="0" Name="CurrentAccountLabel" Text="ТЕКУЩИЙ АККАУНТ" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" />
                   <Border Grid.Column="1" Height="1" Margin="11,0,0,0" VerticalAlignment="Center" Background="{StaticResource Brush_Line}" />
                 </Grid>
-                <Border CornerRadius="5" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                   <StackPanel>
                     <Border Padding="18" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Brush_Line}">
                       <StackPanel Orientation="Horizontal">
-                        <Border Width="62" Height="62" CornerRadius="5" ClipToBounds="True" Margin="0,0,14,0" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                        <Border Width="62" Height="62" CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" Margin="0,0,14,0" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                           <Border.Background>
                             <SolidColorBrush Color="#141414"/>
                           </Border.Background>
@@ -482,7 +487,7 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center" MinWidth="0">
                           <StackPanel Orientation="Horizontal">
-                            <TextBlock Name="CurrentNickname" FontFamily="{StaticResource Font_Sans}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" Text="—" VerticalAlignment="Center" />
+                            <TextBlock Name="CurrentNickname" FontFamily="{StaticResource Font_Montserrat}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" Text="—" VerticalAlignment="Center" />
                           </StackPanel>
                           <StackPanel Orientation="Horizontal" Margin="0,7,0,0" Cursor="Hand" ToolTip="Скопировать SteamID" MouseLeftButtonDown="CopyCurrentSteamId_Click">
                             <TextBlock Name="CurrentSteamId" FontSize="11" FontFamily="{StaticResource Font_Mono}" Foreground="{StaticResource Brush_Dim}" Text="—" VerticalAlignment="Center" />
@@ -493,10 +498,10 @@
                             </Viewbox>
                           </StackPanel>
                           <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <Border CornerRadius="5" Padding="8,3" Margin="0,0,6,0" Background="{StaticResource Brush_MintFill}">
+                            <Border CornerRadius="8" Padding="8,3" Margin="0,0,6,0" Background="{StaticResource Brush_MintFill}">
                               <TextBlock Name="CurrentVac" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_MintTag}" />
                             </Border>
-                            <Border CornerRadius="5" Padding="8,3" Background="{StaticResource Brush_Panel2}">
+                            <Border CornerRadius="8" Padding="8,3" Background="{StaticResource Brush_Panel2}">
                               <TextBlock Name="CurrentProfileType" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Dim}" />
                             </Border>
                           </StackPanel>
@@ -553,7 +558,7 @@
                   <ItemsControl Name="OtherAccountsList">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate>
-                        <Border Margin="0,0,0,8" CornerRadius="5" Padding="13,12" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                        <Border Margin="0,0,0,8" CornerRadius="14" Padding="13,12" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                           <Grid>
                             <Grid.ColumnDefinitions>
                               <ColumnDefinition Width="Auto" />
@@ -561,7 +566,7 @@
                               <ColumnDefinition Width="Auto" />
                               <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Margin="0,0,13,0" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                            <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" ClipToBounds="True" Margin="0,0,13,0" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                               <Border.Background>
                                 <SolidColorBrush Color="#141414"/>
                               </Border.Background>
@@ -583,7 +588,7 @@
                             </StackPanel>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="10,0,12,0" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Dim}" Text="{Binding VacFormatted}" />
                             <StackPanel Grid.Column="3" VerticalAlignment="Center">
-                              <TextBlock FontFamily="{StaticResource Font_Sans}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource Brush_Text}" Text="{Binding Lvl}" />
+                              <TextBlock FontFamily="{StaticResource Font_Mono}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{StaticResource Brush_Text}" Text="{Binding Lvl}" />
                               <TextBlock Text="{DynamicResource UI_Level}" FontFamily="{StaticResource Font_Mono}" FontSize="8" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Center" Margin="0,2,0,0" />
                             </StackPanel>
                           </Grid>
@@ -630,7 +635,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#1" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M11,4 A7,7 0 1 0 11,18A7,7 0 1 0 11,4M20,20 L16.2,16.2" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
@@ -651,10 +656,10 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#2" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
-                            <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" />
+                            <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17 Z" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" />
                           </Canvas>
                         </Viewbox>
                       </Border>
@@ -672,7 +677,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#3" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M14,2 L6,2 A2,2 0 0 0 4,4L4,20 A2,2 0 0 0 6,22L18,22 A2,2 0 0 0 20,20L20,8 M14,2 L14,8 L20,8" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" />
@@ -693,7 +698,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#4" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M20,21 L20,19 A4,4 0 0 0 16,15L8,15 A4,4 0 0 0 4,19L4,21 M12,11 A4,4 0 1 0 12,3A4,4 0 1 0 12,11" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
@@ -714,7 +719,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#5" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M8,6 L21,6 M8,12 L21,12 M8,18 L21,18 M3,6 L3.01,6 M3,12 L3.01,12 M3,18 L3.01,18" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
@@ -735,7 +740,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#6" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M12,22 A10,10 0 1 0 12,2A10,10 0 1 0 12,22M12,6 L12,12 L16,14" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
@@ -756,7 +761,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#7" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M22,12 L18,12 L15,21 L9,3 L6,12 L2,12" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
@@ -777,10 +782,10 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#8" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
-                            <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17M9,13 L15,13" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
+                            <Path Data="M3,7 A2,2 0 0 1 5,5L9,5 L11,7 L19,7 A2,2 0 0 1 21,9L21,17 A2,2 0 0 1 19,19L5,19 A2,2 0 0 1 3,17 Z M9,13 L15,13" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
                           </Canvas>
                         </Viewbox>
                       </Border>
@@ -798,7 +803,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#9" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M4,4 L20,4 L20,20 L4,20 M8,8 L16,8 M8,12 L16,12 M8,16 L13,16" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="#00FFFFFF" />
@@ -819,7 +824,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#10" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M4,4 L14,4 L20,10 L20,20 L4,20 M14,4 L14,10 L20,10 M8,14 L16,14 M8,17 L13,17" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" Fill="#00FFFFFF" />
@@ -852,7 +857,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#11" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M12,2 A10,10 0 1 0 12,22A10,10 0 1 0 12,2M2,12 L22,12 M12,2 C15,6 16,9 16,12 C16,15 15,18 12,22 C9,18 8,15 8,12 C8,9 9,6 12,2" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
@@ -873,7 +878,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#12" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M21,15 L21,19 A2,2 0 0 1 19,21L5,21 A2,2 0 0 1 3,19L3,15 M7,10 L12,15 L17,10 M12,15 L12,3" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
@@ -904,7 +909,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#13" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M12,2 L15.09,8.26 L22,9.27 L17,14.14 L18.18,21.02 L12,17.77 L5.82,21.02 L7,14.14 L2,9.27 L8.91,8.26" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.5" StrokeLineJoin="Round" />
@@ -925,7 +930,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#14" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M2,4 L22,4 L22,16 L2,16 M8,20 L16,20 M12,16 L12,20" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
@@ -956,7 +961,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#15" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M4,6 A8,3 0 0 1 20,6A8,3 0 0 1 4,6M4,6 L4,18 A8,3 0 0 0 20,18L20,6" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
@@ -987,7 +992,7 @@
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Grid.Column="0" Text="#16" FontFamily="{StaticResource Font_Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush_Dim}" VerticalAlignment="Center" TextAlignment="Right" />
-                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                      <Border Grid.Column="1" Width="32" Height="32" CornerRadius="10" Margin="12,0,12,0" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                         <Viewbox Width="15" Height="15">
                           <Canvas Width="24" Height="24">
                             <Path Data="M4,4 L20,4 L20,20 L4,20 M8,8 L16,8 L16,16 L8,16 M4,12 L8,12 M16,12 L20,12 M12,4 L12,8 M12,16 L12,20" Stroke="{StaticResource Brush_Dim}" StrokeThickness="1.5" StrokeLineJoin="Round" />
@@ -1025,29 +1030,29 @@
                 </Button>
               </StackPanel>
             </Grid>
-            <Border Name="TracesSummary" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,14" CornerRadius="5" Padding="18,14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+            <Border Name="TracesSummary" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,14" CornerRadius="14" Padding="18,14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                  <TextBlock Name="TracesSummaryTitle" FontFamily="{StaticResource Font_Sans}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
+                  <TextBlock Name="TracesSummaryTitle" FontFamily="{StaticResource Font_Montserrat}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
                   <TextBlock Name="TracesSummarySub" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Faint}" Margin="0,6,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                  <TextBlock Name="TracesSummaryNum" Text="0" FontFamily="{StaticResource Font_Sans}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
+                  <TextBlock Name="TracesSummaryNum" Text="0" FontFamily="{StaticResource Font_Mono}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
                   <TextBlock Text="{DynamicResource UI_Signals}" FontFamily="{StaticResource Font_Mono}" FontSize="9" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Right" Margin="0,4,0,0" />
                 </StackPanel>
               </Grid>
             </Border>
-            <Border Grid.Row="2" CornerRadius="5" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
+            <Border Grid.Row="2" CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
               <Grid>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
                   <ItemsControl Name="TracesList">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate>
-                        <Border Margin="0,0,0,10" CornerRadius="4" Padding="14" Background="{StaticResource Brush_Panel2}" BorderThickness="3,1,1,1" BorderBrush="{Binding BarBrush}">
+                        <Border Margin="0,0,0,10" CornerRadius="12" Padding="14" Background="{StaticResource Brush_Panel2}" BorderThickness="3,1,1,1" BorderBrush="{Binding BarBrush}">
                           <Grid>
                             <Grid.ColumnDefinitions>
                               <ColumnDefinition Width="*" />
@@ -1065,7 +1070,7 @@
                                 </Button>
                               </StackPanel>
                             </StackPanel>
-                            <Border Grid.Column="1" CornerRadius="5" Padding="9,4" VerticalAlignment="Top" Background="{Binding TagFill}">
+                            <Border Grid.Column="1" CornerRadius="14" Padding="9,4" VerticalAlignment="Top" Background="{Binding TagFill}">
                               <TextBlock FontFamily="{StaticResource Font_Mono}" FontSize="10" FontWeight="Medium" Text="{Binding TagText}" Foreground="{Binding TagBrush}" />
                             </Border>
                           </Grid>
@@ -1074,16 +1079,17 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </ScrollViewer>
-                <Grid Name="TracesOverlay" Background="{StaticResource Brush_Panel}">
+                <Grid Name="TracesOverlay">
+                  <Border CornerRadius="13" Background="{StaticResource Brush_Panel}"/>
                   <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
-                    <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                    <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                       <Viewbox Width="24" Height="24">
                         <Canvas Width="24" Height="24">
                           <Path Data="M12,22 C12,22 20,18 20,12 L20,5 L12,2 L4,5 L4,12 C4,18 12,22 12,22 M9,12 L11,14 L15,10" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
                         </Canvas>
                       </Viewbox>
                     </Border>
-                    <TextBlock Name="TracesOverlayTitle" Text="{DynamicResource UI_VerdictIdle}" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                    <TextBlock Name="TracesOverlayTitle" Text="{DynamicResource UI_VerdictIdle}" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                     <TextBlock Text="{DynamicResource UI_TraceHint}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
                   </StackPanel>
                 </Grid>
@@ -1106,24 +1112,24 @@
                 <TextBlock Name="BtnText_Proc" Text="СКАНИРОВАТЬ" VerticalAlignment="Center" />
               </Button>
             </Grid>
-            <Border Name="ProcSummary" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,14" CornerRadius="5" Padding="18,14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+            <Border Name="ProcSummary" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,14" CornerRadius="14" Padding="18,14" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                  <TextBlock Name="ProcSummaryTitle" FontFamily="{StaticResource Font_Sans}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
+                  <TextBlock Name="ProcSummaryTitle" FontFamily="{StaticResource Font_Montserrat}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
                   <TextBlock Name="ProcSummarySub" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Faint}" Margin="0,6,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                  <TextBlock Name="ProcSummaryNum" Text="0" FontFamily="{StaticResource Font_Sans}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
+                  <TextBlock Name="ProcSummaryNum" Text="0" FontFamily="{StaticResource Font_Mono}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Right" />
                   <TextBlock Text="{DynamicResource UI_Findings}" FontFamily="{StaticResource Font_Mono}" FontSize="9" Foreground="{StaticResource Brush_Faint}" HorizontalAlignment="Right" Margin="0,4,0,0" />
                 </StackPanel>
               </Grid>
             </Border>
             <Grid Row="2">
-              <Border CornerRadius="5" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+              <Border CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                 <DataGrid Name="ProcGrid" Style="{StaticResource DarkDataGrid}" HorizontalScrollBarVisibility="Auto" MouseDoubleClick="ProcGrid_DoubleClick">
                   <DataGrid.Columns>
                     <DataGridTemplateColumn Width="4" MinWidth="0" CanUserResize="False" CanUserReorder="False" CanUserSort="False">
@@ -1153,7 +1159,7 @@
                     <DataGridTemplateColumn x:Name="PCol_Risk" Header="РИСК" Width="120" CanUserSort="False">
                       <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                          <Border CornerRadius="5" Padding="9,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding TagFill}">
+                          <Border CornerRadius="8" Padding="9,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding TagFill}">
                             <TextBlock FontFamily="{StaticResource Font_Mono}" FontSize="10" FontWeight="Medium" Text="{Binding TagText}" Foreground="{Binding TagBrush}" />
                           </Border>
                         </DataTemplate>
@@ -1162,16 +1168,17 @@
                   </DataGrid.Columns>
                 </DataGrid>
               </Border>
-              <Grid Name="ProcOverlay" Background="{StaticResource Brush_Panel}">
+              <Grid Name="ProcOverlay">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="1"/>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440">
-                  <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <Viewbox Width="24" Height="24">
                       <Canvas Width="24" Height="24">
                         <Path Data="M3,5 L21,5 L21,19 L3,19 M7,9 L11,9 L11,13 L7,13 M14,9 L17,9 M14,13 L17,13 M7,16 L17,16" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.4" StrokeLineJoin="Round" />
                       </Canvas>
                     </Viewbox>
                   </Border>
-                  <TextBlock Name="ProcOverlayTitle" Text="Скан не запускался" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                  <TextBlock Name="ProcOverlayTitle" Text="Скан не запускался" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                   <TextBlock Text="{DynamicResource UI_ProcessHint}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
                 </StackPanel>
               </Grid>
@@ -1193,7 +1200,7 @@
                   <ColumnDefinition Width="24" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" VerticalAlignment="Top" CornerRadius="5" Padding="18,4" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+                <Border Grid.Column="0" VerticalAlignment="Top" CornerRadius="14" Padding="18,4" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                   <StackPanel>
                     <Border BorderThickness="0,0,0,1" BorderBrush="#8C252525" Padding="0,8">
                       <StackPanel Orientation="Horizontal">
@@ -1409,7 +1416,7 @@
                   <Ellipse Width="6" Height="6" Fill="{StaticResource Brush_Brand}" VerticalAlignment="Center" Margin="0,0,9,0" />
                   <TextBlock Name="SitesBreadcrumb" Text="ДОПОЛНИТЕЛЬНО · САЙТЫ" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Faint}" VerticalAlignment="Center" />
                 </StackPanel>
-                <TextBlock Name="SitesTitle" Text="Сайты" FontFamily="{StaticResource Font_Sans}" FontSize="23" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
+                <TextBlock Name="SitesTitle" Text="Сайты" FontFamily="{StaticResource Font_Montserrat}" FontSize="23" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" />
                 <TextBlock Name="SitesHint" Text="Открывают сайт в браузере на этом ПК — чтобы вручную проверить залогиненные сессии на сайтах читов и в почтовых/аккаунт-сервисах." Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" MaxWidth="640" Margin="0,8,0,0" />
               </StackPanel>
               <Button Style="{StaticResource PrimaryBtn}" Height="36" Padding="14,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,28,0,0" Click="OpenAllSites_Click">
@@ -1611,13 +1618,13 @@
                     <TextBlock Text="{DynamicResource UI_ShowRenames}" VerticalAlignment="Center" />
                   </StackPanel>
                 </Button>
-                <Border Margin="12,0,0,0" Width="300" CornerRadius="4" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                <Border Margin="12,0,0,0" Width="300" CornerRadius="10" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                   <TextBox Name="RenamesSearch" Style="{StaticResource SearchBox}" BorderThickness="0" Background="#00FFFFFF" Padding="12,0" VerticalContentAlignment="Center" TextChanged="RenamesSearch_Changed" />
                 </Border>
-                <CheckBox Name="RenamesNoise" Content="показать системный мусор" VerticalAlignment="Center" Margin="14,0,0,0" Foreground="{StaticResource Brush_Dim}" FontSize="12" Checked="RenamesNoise_Changed" Unchecked="RenamesNoise_Changed" />
+                <CheckBox Name="RenamesNoise" Style="{StaticResource DarkCheckBox}" Content="Показать системный мусор" VerticalAlignment="Center" Margin="14,0,0,0" Foreground="{StaticResource Brush_Dim}" FontSize="12" Checked="RenamesNoise_Changed" Unchecked="RenamesNoise_Changed" />
                 <TextBlock Name="RenamesStatus" VerticalAlignment="Center" Margin="14,0,0,0" FontFamily="{StaticResource Font_Mono}" FontSize="11" Foreground="{StaticResource Brush_Faint}" />
               </StackPanel>
-              <Border Name="RenamesBox" Grid.Row="1" Visibility="Collapsed" CornerRadius="5" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
+              <Border Name="RenamesBox" SizeChanged="RoundedPanel_SizeChanged" Grid.Row="1" Visibility="Collapsed" CornerRadius="14" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}" ClipToBounds="True">
                 <DataGrid Name="RenamesGrid" Style="{StaticResource DarkDataGrid}" HorizontalScrollBarVisibility="Auto" MouseDoubleClick="RenamesGrid_DoubleClick">
                   <DataGrid.Columns>
                     <DataGridTemplateColumn Header="" Width="34" CanUserSort="False" CanUserResize="False">
@@ -1687,7 +1694,7 @@
               </StackPanel>
             </Grid>
             <Grid Row="1">
-              <Border CornerRadius="5" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+              <Border CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                 <UIElement.Effect>
                   <BlurEffect x:Name="UsbBlur" Radius="0" />
                 </UIElement.Effect>
@@ -1722,22 +1729,23 @@
                   </DataGrid.Columns>
                 </DataGrid>
               </Border>
-              <Grid Name="UsbOverlay" Background="{StaticResource Brush_Panel}">
+              <Grid Name="UsbOverlay">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="1"/>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
-                  <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <Viewbox Width="24" Height="24">
                       <Canvas Width="24" Height="24">
                         <Path Data="M21,15 L21,19 A2,2 0 0 1 19,21L5,21 A2,2 0 0 1 3,19L3,15 M7,10 L12,15 L17,10 M12,15 L12,3" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
                       </Canvas>
                     </Viewbox>
                   </Border>
-                  <TextBlock Text="{DynamicResource UI_UsbEmpty}" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                  <TextBlock Text="{DynamicResource UI_UsbEmpty}" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                   <TextBlock Text="{DynamicResource UI_UsbHint}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
                   <StackPanel Name="UsbProgressPanel" Visibility="Collapsed" Width="300" Margin="0,16,0,0">
                     <TextBlock Name="UsbStatus" Text="Загрузка..." HorizontalAlignment="Center" FontFamily="{StaticResource Font_Mono}" Foreground="{StaticResource Brush_Brand}" FontSize="11" Margin="0,0,0,6" />
                     <ProgressBar Height="4" IsIndeterminate="True" Foreground="{StaticResource Brush_Brand}" Background="{StaticResource Brush_Panel2}" BorderThickness="0" />
                   </StackPanel>
-                  <Border HorizontalAlignment="Center" Margin="0,16,0,0" CornerRadius="4" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border HorizontalAlignment="Center" Margin="0,16,0,0" CornerRadius="10" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <TextBlock Text="{DynamicResource UI_UsbWarning}" FontFamily="{StaticResource Font_Mono}" FontSize="10.5" Foreground="{StaticResource Brush_Faint}" />
                   </Border>
                 </StackPanel>
@@ -1773,7 +1781,7 @@
                 </Button>
               </StackPanel>
             </Grid>
-            <Border Grid.Row="2" Margin="0,0,0,16" CornerRadius="4" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+            <Border Grid.Row="2" Margin="0,0,0,16" CornerRadius="12" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
               <Grid>
                 <Viewbox Width="14" Height="14" HorizontalAlignment="Left" Margin="12,0,0,0">
                   <Canvas Width="24" Height="24">
@@ -1797,7 +1805,7 @@
             </StackPanel>
             </ScrollViewer>
             <Grid Grid.Column="1">
-              <Border CornerRadius="5" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+              <Border CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                 <UIElement.Effect>
                   <BlurEffect x:Name="ActivityBlur" Radius="0" />
                 </UIElement.Effect>
@@ -1854,19 +1862,20 @@
                   </DataGrid.Columns>
                 </DataGrid>
               </Border>
-              <Grid Name="ActivityOverlay" Background="{StaticResource Brush_Panel}">
+              <Grid Name="ActivityOverlay">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="1"/>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440">
                   <StackPanel Name="ActivityControls">
-                    <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                    <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                       <Viewbox Width="24" Height="24">
                         <Canvas Width="24" Height="24">
                           <Path Data="M12,22 A10,10 0 1 0 12,2A10,10 0 1 0 12,22M12,6 L12,12 L16,14" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="#00FFFFFF" />
                         </Canvas>
                       </Viewbox>
                     </Border>
-                    <TextBlock Text="{DynamicResource UI_ActivityEmpty}" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{DynamicResource UI_ActivityEmpty}" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                     <TextBlock Text="{DynamicResource UI_ActivityHelp}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
-                    <Border HorizontalAlignment="Center" Margin="0,16,0,0" CornerRadius="4" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                    <Border HorizontalAlignment="Center" Margin="0,16,0,0" CornerRadius="10" Padding="12,7" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                       <TextBlock Name="ActivitySourceBadge" Text="ИСТОЧНИК: PREFETCH · EXECUTED · USB USN" FontFamily="{StaticResource Font_Mono}" FontSize="10.5" Foreground="{StaticResource Brush_Faint}" />
                     </Border>
                   </StackPanel>
@@ -1881,14 +1890,14 @@
             <StackPanel Name="ActivityToolbar" Grid.Row="0" Visibility="Collapsed" Height="0">
               <TextBlock Name="BtnText_LoadToolbar" Text="ЗАГРУЗИТЬ" />
               <TextBlock Name="BtnText_ResetToolbar" Text="СБРОС" />
-              <CheckBox Name="FilterExe2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="FilterRar2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="FilterZip2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="FilterAhk2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="FilterCs22" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="FilterRemovable2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <CheckBox Name="ActivityRegex2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
-              <TextBox Name="ActivitySearch2" TextChanged="ActivitySearch_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterExe2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterRar2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterZip2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterAhk2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterCs22" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="FilterRemovable2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <CheckBox Style="{StaticResource DarkCheckBox}" Name="ActivityRegex2" Checked="ActivityFilter_Changed" Unchecked="ActivityFilter_Changed" />
+              <TextBox Style="{StaticResource SearchBox}" Name="ActivitySearch2" TextChanged="ActivitySearch_Changed" />
             </StackPanel>
           </Grid>
           <Grid Style="{StaticResource SectionMotion}" Name="Tab_Registry" Visibility="Collapsed">
@@ -1926,7 +1935,7 @@
               </StackPanel>
             </Grid>
             <Grid Row="1">
-              <Border CornerRadius="5" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
+              <Border CornerRadius="14" SizeChanged="RoundedPanel_SizeChanged" ClipToBounds="True" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line}">
                 <UIElement.Effect>
                   <BlurEffect x:Name="RegistryBlur" Radius="0" />
                 </UIElement.Effect>
@@ -1937,16 +1946,17 @@
                   </DataGrid.Columns>
                 </DataGrid>
               </Border>
-              <Grid Name="RegistryOverlay" Background="{StaticResource Brush_Panel}">
+              <Grid Name="RegistryOverlay">
+                <Border CornerRadius="14" Background="{StaticResource Brush_Panel}" BorderBrush="{StaticResource Brush_Line}" BorderThickness="1"/>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
-                  <Border Width="54" Height="54" CornerRadius="6" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+                  <Border Width="54" Height="54" CornerRadius="16" HorizontalAlignment="Center" Margin="0,0,0,10" Background="{StaticResource Brush_Panel2}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
                     <Viewbox Width="24" Height="24">
                       <Canvas Width="24" Height="24">
                         <Path Data="M4,6 A8,3 0 0 1 20,6A8,3 0 0 1 4,6M4,6 L4,18 A8,3 0 0 0 20,18L20,6" Stroke="{StaticResource Brush_Faint}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
                       </Canvas>
                     </Viewbox>
                   </Border>
-                  <TextBlock Text="{DynamicResource UI_RegistryEmpty}" FontFamily="{StaticResource Font_Sans}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
+                  <TextBlock Text="{DynamicResource UI_RegistryEmpty}" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" HorizontalAlignment="Center" />
                   <TextBlock Text="{DynamicResource UI_RegistryHelp}" Foreground="{StaticResource Brush_Dim}" FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0" />
                   <StackPanel Name="RegistryProgressPanel" Visibility="Collapsed" Width="300" Margin="0,16,0,0">
                     <TextBlock Name="RegistryStatus" Text="Загрузка..." HorizontalAlignment="Center" FontFamily="{StaticResource Font_Mono}" Foreground="{StaticResource Brush_Brand}" FontSize="11" Margin="0,0,0,6" />
@@ -1957,7 +1967,7 @@
             </Grid>
           </Grid>
         </Grid>
-        <Border Name="NotificationsPanel" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Width="320" MaxHeight="440" Margin="0,2,10,0" CornerRadius="5" Padding="0" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
+        <Border Name="NotificationsPanel" Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="1" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Width="320" MaxHeight="440" Margin="0,2,10,0" CornerRadius="14" Padding="0" Background="{StaticResource Brush_Panel}" BorderThickness="1" BorderBrush="{StaticResource Brush_Line2}">
           <Grid>
             <Grid.RowDefinitions>
               <RowDefinition Height="Auto" />
@@ -1969,7 +1979,7 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Name="NotifText_Title" Grid.Column="0" Text="Уведомления" FontFamily="{StaticResource Font_Sans}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" />
+                <TextBlock Name="NotifText_Title" Grid.Column="0" Text="УВЕДОМЛЕНИЯ" FontFamily="{StaticResource Font_Montserrat}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" />
                 <Button Grid.Column="1" Style="{StaticResource WindowIconButton}" Width="26" Height="26" Click="CloseNotifications_Click">
                   <Viewbox Width="14" Height="14">
                     <Canvas Width="24" Height="24">
@@ -1983,7 +1993,7 @@
               <StackPanel>
                 <Grid Name="NothingDetectedText" Visibility="Collapsed" Margin="15,14">
                   <StackPanel Orientation="Horizontal">
-                    <Border Width="32" Height="32" CornerRadius="4" Margin="0,0,12,0" Background="{StaticResource Brush_MintFill}" BorderThickness="1" BorderBrush="#4D9A9A9A">
+                    <Border Width="32" Height="32" CornerRadius="10" Margin="0,0,12,0" Background="{StaticResource Brush_MintFill}" BorderThickness="1" BorderBrush="#4D9A9A9A">
                       <Viewbox Width="17" Height="17">
                         <Canvas Width="24" Height="24">
                           <Path Data="M12,22 C12,22 20,18 20,12 L20,5 L12,2 L4,5 L4,12 C4,18 12,22 12,22 M9,12 L11,14 L15,10" Stroke="{StaticResource Brush_Mint}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
@@ -2005,7 +2015,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                           </Grid.ColumnDefinitions>
-                          <Border Grid.Column="0" Width="32" Height="32" CornerRadius="4" Margin="0,0,12,0" VerticalAlignment="Top" Background="{StaticResource Brush_AmberFill}" BorderThickness="1" BorderBrush="#4DDEDEDE">
+                          <Border Grid.Column="0" Width="32" Height="32" CornerRadius="10" Margin="0,0,12,0" VerticalAlignment="Top" Background="{StaticResource Brush_AmberFill}" BorderThickness="1" BorderBrush="#4DDEDEDE">
                             <Viewbox Width="17" Height="17">
                               <Canvas Width="24" Height="24">
                                 <Path Data="M10.29,3.86 L1.82,18 A2,2 0 0 0 3.54,21L20.46,21 A2,2 0 0 0 22.18,18L13.71,3.86 A2,2 0 0 0 10.29,3.86M12,9 L12,13 M12,17 L12.01,17" Stroke="{StaticResource Brush_Amber}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" />
@@ -2026,9 +2036,23 @@
             </ScrollViewer>
           </Grid>
         </Border>
-        <Border Grid.Row="2" Background="#FF0A0A0A" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Brush_Line}">
+        <Border Grid.Row="3" CornerRadius="0,0,15,15" Background="#FF0A0A0A" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Brush_Line}">
           <Grid Margin="22,0">
-            <TextBlock Text="ghost.gg" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Faint}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+              <TextBlock Text="SESSION" Style="{StaticResource FooterLabel}"/>
+              <TextBlock Name="SessionClock" Text="00:00:00" Style="{StaticResource FooterLabel}" Foreground="White" Margin="9,0,0,0"/>
+              <Border Style="{StaticResource FooterDivider}"/>
+              <TextBlock Text="FULL SCAN" Style="{StaticResource FooterLabel}"/>
+              <Border Style="{StaticResource FooterDivider}"/>
+              <StackPanel Name="LinkDiscordPanel" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center" MouseLeftButtonDown="LinkDiscord_Click">
+                <Viewbox Width="14" Height="11" Margin="0,0,7,0" VerticalAlignment="Center">
+                  <Canvas Width="127.14" Height="96.36">
+                    <Path Fill="{StaticResource Brush_Brand}" Data="M107.7,8.07 A105.15,105.15 0 0 0 81.47,0A72.06,72.06 0 0 0 78.11,6.83A97.68,97.68 0 0 0 49,6.83A72.37,72.37 0 0 0 45.64,0A105.89,105.89 0 0 0 19.39,8.09C2.79,32.65 -1.71,56.6 0.54,80.21 L0.54,80.21 A105.73,105.73 0 0 0 32.71,96.36A77.62,77.62 0 0 0 39.6,85.25A68.42,68.42 0 0 1 28.75,80.07C29.66,79.41 30.55,78.72999999999999 31.41,78.07 A75.57,75.57 0 0 0 95.72999999999999,78.07C96.6,78.77999999999999 97.49,79.46 98.38999999999999,80.07 A68.68,68.68 0 0 1 87.51999999999998,85.25999999999999A77,77 0 0 0 94.40999999999998,96.35999999999999A105.25,105.25 0 0 0 126.6,80.22L126.6,80.22 C129.24,52.84 122.09,29.11 107.7,8.07 M42.45,65.69 C36.18,65.69 31,60 31,53 C31,46 36,40.26 42.43,40.26 C48.86,40.26 54,46 53.89,53 C53.78,60 48.84,65.69 42.45,65.69 M84.69,65.69 C78.41,65.69 73.25,60 73.25,53 C73.25,46 78.25,40.26 84.69,40.26 C91.13,40.26 96.23,46 96.12,53 C96.01,60 91.08,65.69 84.69,65.69" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Name="LinkDiscord" FontFamily="{StaticResource Font_Mono}" FontSize="10" Foreground="{StaticResource Brush_Brand}" VerticalAlignment="Center" Text="Дискорд проекта" />
+              </StackPanel>
+            </StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
               <Ellipse Width="6" Height="6" Fill="{StaticResource Brush_Brand}" VerticalAlignment="Center" Margin="0,0,8,0" />
               <TextBlock Text="LOCAL" FontFamily="{StaticResource Font_Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Brush_Brand}" VerticalAlignment="Center" Margin="0,0,16,0" />
@@ -2038,7 +2062,6 @@
             </StackPanel>
           </Grid>
         </Border>
-      </Grid>
     </Grid>
   </Border>
 </Window>

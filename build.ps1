@@ -45,8 +45,8 @@ $releaseFiles = @(
     @{ Path = ($portable + '.zip'); Name = (Split-Path ($portable + '.zip') -Leaf) }
     @{ Path = ($selfcontained + '.zip'); Name = (Split-Path ($selfcontained + '.zip') -Leaf) }
 )
-$onefile = Join-Path $outputs "ghost.ggCHECKER-$Version-onefile.exe"
-if (Test-Path $onefile) { $releaseFiles += @{ Path = $onefile; Name = (Split-Path $onefile -Leaf) } }
+$onefilePath = Join-Path $outputs "ghost.ggCHECKER-$Version-onefile.exe"
+if (Test-Path $onefilePath) { $releaseFiles += @{ Path = $onefilePath; Name = (Split-Path $onefilePath -Leaf) } }
 $lines = foreach ($entry in $releaseFiles) {
     '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $entry.Path).Hash.ToLowerInvariant(), $entry.Name
 }

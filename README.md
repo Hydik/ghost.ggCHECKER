@@ -27,13 +27,13 @@ Windows 10 или 11 x64, права администратора (`requireAdmin
 
 ## Варианты поставки
 
-| Файл | Описание |
-|---|---|
-| `ghost.ggCHECKER-1.0.0-win-x64-portable.zip` | Папка с приложением, `Apps/` и `data/`. Нужен .NET 8 Desktop Runtime x64. |
-| `ghost.ggCHECKER-1.0.0-win-x64-selfcontained.zip` | Автономный комплект: один EXE со встроенным .NET 8 плюс `Apps/` и `data/`. |
-| `ghost.ggCHECKER-1.0.0-onefile.exe` | Один файл без папок: при первом запуске распаковывает комплект в `%LOCALAPPDATA%\ghost.ggCHECKER` и запускает приложение. Нужен .NET 8 Desktop Runtime x64. |
+Основной файл релиза — **`ghost.ggCHECKER-1.0.0-standalone.exe`** (~79 МБ), один файл без папок и без установленного .NET:
 
-`onefile` собирается скриптом `tools\build-onefile.ps1` (после `build.ps1`, нужен штатный `tar.exe` и компилятор .NET Framework 4.8). Упаковка в один файл может вызывать эвристические срабатывания антивирусов; для проверок без ложных срабатываний используйте папку `portable`.
+- внутри зашифрованный (AES-256-CBC) комплект: приложение со встроенным .NET 8, `Apps/` и `data/`;
+- при первом запуске файл распаковывается в `%LOCALAPPDATA%\ghost.ggCHECKER\E7A4B2C9D3F61058` и запускает `ghost.ggCHECKER.exe`; повторные запуски используют уже распакованную копию;
+- сборка: `tools\build-standalone.ps1` (после `build.ps1`), нужен штатный `tar.exe` и Python не требуется.
+
+`build.ps1` также собирает отладочные варианты в `outputs/`: `portable` (папка, нужен .NET 8 Desktop Runtime x64) и `selfcontained` (папка с автономным EXE и .NET внутри).
 
 ## Сборка из исходников
 
