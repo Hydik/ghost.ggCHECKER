@@ -19,4 +19,5 @@
 - `ghost.ggCHECKER.exe` и зависимости WPF для Windows x64, .NET 8.
 - `data/` с файлами `database.json`, `branding.json`, `banner.png` и `app.ico`.
 - `Apps/` с 75 файлами, включая 23 EXE. [Список утилит](docs/THIRD_PARTY.md).
+- `ghost.ggCHECKER-1.0.0-onefile.exe` — однофайловый вариант (`tools\build-onefile.ps1`): распаковывает комплект в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
 - Настройки `firstlaunch.cfg`, `lang.cfg`, `sound.cfg` и `discord.cfg`.
