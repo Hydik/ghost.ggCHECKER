@@ -1,7 +1,8 @@
 param(
     [string]$Configuration = 'Release',
     [string]$Version = '1.0.0',
-    [string]$Dotnet = 'dotnet'
+    [string]$Dotnet = 'dotnet',
+    [switch]$OneFile
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,6 +33,11 @@ foreach ($dir in @($portable, $selfcontained)) {
     $zips += $zip
 }
 
+if ($OneFile) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\build-onefile.ps1') -Version $Version | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'One-file build failed.' }
+}
+
 $sums = Join-Path $outputs 'SHA256SUMS.txt'
 $releaseFiles = @(
     @{ Path = (Join-Path $portable 'ghost.ggCHECKER.exe'); Name = 'portable/ghost.ggCHECKER.exe' }
@@ -39,6 +45,8 @@ $releaseFiles = @(
     @{ Path = ($portable + '.zip'); Name = (Split-Path ($portable + '.zip') -Leaf) }
     @{ Path = ($selfcontained + '.zip'); Name = (Split-Path ($selfcontained + '.zip') -Leaf) }
 )
+$onefile = Join-Path $outputs "ghost.ggCHECKER-$Version-onefile.exe"
+if (Test-Path $onefile) { $releaseFiles += @{ Path = $onefile; Name = (Split-Path $onefile -Leaf) } }
 $lines = foreach ($entry in $releaseFiles) {
     '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $entry.Path).Hash.ToLowerInvariant(), $entry.Name
 }
