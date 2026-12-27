@@ -10,7 +10,7 @@
 - Проверка процессов, памяти CS2, признаков инъекций и очистки следов.
 - Поиск локальных аккаунтов Steam, загрузка профилей и аватаров Steam Community.
 - Определение внешнего IP и опциональный Discord Rich Presence.
-- Контроль SHA-256 четырёх файлов данных и 18 EXE из комплекта утилит.
+- Контроль SHA-256 четырёх файлов данных и 15 EXE из комплекта утилит.
 - Быстрый запуск: без стартового диалога согласия; сетевые проверки не блокируют открытие главного окна.
 - Монохромный AMOLED-интерфейс в стиле Yeezy: горизонтальная навигация сверху, скруглённые формы, новая иконка-призрак, шрифты Montserrat и IBM Plex, плавные переходы.
 - Однофайловая сборка `ghost.ggCHECKER-1.0.0-standalone.exe`: зашифрованный AES-256-CBC комплект (приложение с .NET 8, `Apps/`, `data/`) в 7zSFX, распаковка в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
@@ -19,6 +19,6 @@
 
 - `ghost.ggCHECKER.exe` и зависимости WPF для Windows x64, .NET 8.
 - `data/` с файлами `database.json`, `branding.json`, `banner.png` и `app.ico`.
-- `Apps/` с 75 файлами, включая 23 EXE. [Список утилит](docs/THIRD_PARTY.md).
-- `ghost.ggCHECKER-1.0.0-standalone.exe` — однофайловый релиз (`tools\build-standalone.ps1`, 7zSFX 23.01 + AES-256-CBC): распаковывает автономный комплект в `%LOCALAPPDATA%\ghost.ggCHECKER` при первом запуске.
+- `Apps/` с 29 файлами, включая 18 EXE. [Список утилит](docs/THIRD_PARTY.md).
+- `ghost.ggCHECKER-1.0.0-setup.exe` — установщик Inno Setup (`tools\installer.iss`): ставит автономное приложение (один EXE с .NET 8, `Apps/`, `data/`, без внешнего .NET).
 - Настройки `firstlaunch.cfg`, `lang.cfg`, `sound.cfg` и `discord.cfg`.

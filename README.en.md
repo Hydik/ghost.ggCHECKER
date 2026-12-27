@@ -21,15 +21,14 @@ Use Windows 10 or 11 x64 with administrator privileges. Framework-dependent buil
 2. Launch the application and confirm the administrator prompt. There are no startup dialogs: the loading window appears first, then the main window.
 3. Review automatic findings or select a search scope and start a scan. Keep player reports private.
 
-## Release variants
+## Installation
 
-The main release file is **`ghost.ggCHECKER-1.0.0-standalone.exe`** (~79 MB): one file, no folders, no installed .NET required.
+The release file is **`ghost.ggCHECKER-1.0.0-setup.exe`** (~75 MB): one installer, no installed .NET required.
 
-- inside is an AES-256-CBC encrypted bundle: the app with embedded .NET 8, `Apps/` and `data/`;
-- on first launch it unpacks to `%LOCALAPPDATA%\ghost.ggCHECKER\E7A4B2C9D3F61058` and starts `ghost.ggCHECKER.exe`; later launches reuse the unpacked copy;
-- build: `tools\build-standalone.ps1` (after `build.ps1`), needs the built-in `tar.exe`, no Python required.
-
-`build.ps1` also produces developer builds in `outputs/`: `portable` (folder, requires .NET 8 Desktop Runtime x64) and `selfcontained` (folder with a self-contained EXE and .NET inside).
+- run the installer, pick a folder and optionally a desktop shortcut;
+- the app is self-contained: .NET 8, `Apps/` and `data/` are installed with it, no internet needed;
+- silent install: `ghost.ggCHECKER-1.0.0-setup.exe /VERYSILENT`;
+- build: `build.ps1` (produces `outputs/portable` and `outputs/selfcontained`), then compile `tools\installer.iss` with Inno Setup.
 
 ## Build
 
