@@ -1,0 +1,23 @@
+{
+  "checkid": "LOCAL-001",
+  "Name": "ghost.ggCHECKER",
+  "CheckerName": "ghost.ggCHECKER",
+  "project_name": "ghost.gg",
+  "LastVersion": "1.0.0",
+  "LinkToWebsite": "",
+  "update_url": "",
+  "LinkToDiscord": "",
+  "LinkToVK": "",
+  "DiscordRTC_ID": "",
+  "brand_color": "#9781FF",
+  "logoMargin": "0,0,0,0",
+  "logowidth": 128,
+  "logoheight": 128,
+  "main_logourl": "",
+  "white_logourl": "",
+  "software_icon": "",
+  "is_show_banner1": "0",
+  "is_show_banner2": "0",
+  "is_soft_banned": "0",
+  "ban_reason": ""
+}
